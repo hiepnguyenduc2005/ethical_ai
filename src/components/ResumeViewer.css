@@ -1,0 +1,59 @@
+.viewer-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 1rem;
+}
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.viewer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    height: 600px;
+    /* Fixed height for scroll */
+}
+
+.document-pane {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    font-family: 'Courier New', Courier, monospace;
+    /* Monospace for text view */
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--text-secondary);
+}
+
+.document-pane.original {
+    border-left: 4px solid var(--warning);
+}
+
+.document-pane.redacted {
+    border-left: 4px solid var(--success);
+}
+
+.redacted-text {
+    background-color: #000;
+    color: #000;
+    border-radius: 2px;
+    padding: 0 4px;
+    cursor: help;
+    user-select: none;
+}
+
+.redacted-text:hover {
+    color: #fff;
+    /* Reveal on hover for debug/demo? Or keep hidden? Let's keep strict */
+    background-color: #333;
+}
